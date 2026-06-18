@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fixed Deposit Calculator</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background:#f5f5f5;
+        }
+
+        .box{
+            width:350px;
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        label{
+            font-weight:bold;
+        }
+
+        input[type=range]{
+            width:100%;
+        }
+
+        p{
+            margin-top:5px;
+        }
+
+        .result{
+            margin-top:20px;
+            font-size:20px;
+            font-weight:bold;
+            color:purple;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Fixed Deposit Calculator</h2>
+
+    <label>Deposit Amount</label>
+    <input type="range" min="1000" max="100000" value="10000" id="amount">
+    <p id="amtText">₹10000</p>
+
+    <label>Investment Term (Months)</label>
+    <input type="range" min="1" max="60" value="6" id="months">
+    <p id="monthText">6 Months</p>
+
+    <label>Interest Rate (%)</label>
+    <input type="range" min="1" max="15" value="10" id="rate">
+    <p id="rateText">10%</p>
+
+    <div class="result">
+        Maturity Amount: ₹<span id="result"></span>
+    </div>
+</div>
+
+<script>
+const amount=document.getElementById("amount");
+const months=document.getElementById("months");
+const rate=document.getElementById("rate");
+
+function calculate(){
+    let p=Number(amount.value);
+    let t=Number(months.value)/12;
+    let r=Number(rate.value);
+
+    let maturity=p+(p*r*t/100);
+
+    document.getElementById("amtText").innerText="₹"+p;
+    document.getElementById("monthText").innerText=months.value+" Months";
+    document.getElementById("rateText").innerText=rate.value+"%";
+    document.getElementById("result").innerText=maturity.toFixed(2);
+}
+
+amount.oninput=calculate;
+months.oninput=calculate;
+rate.oninput=calculate;
+
+calculate();
+</script>
+
+</body>
+</html>
